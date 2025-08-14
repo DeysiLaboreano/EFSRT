@@ -1,0 +1,233 @@
+﻿@using ExperienciaFormativas.Aplicacion.DTOs
+@model IEnumerable<DocenteDTO>
+
+@{
+    ViewData["Title"] = "Gestión de Docentes";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#crearEditarModal" onclick="cargarModal(0)">
+        Nuevo Docente
+    </button>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>DNI</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Celular</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr id="fila-@item.IdDocente">
+                        <td>@item.IdDocente</td>
+                        <td>@item.DNI</td>
+                        <td>@item.ApellidosNombres</td>
+                        <td>@item.CorreoElectronico</td>
+                        <td>@item.NroCelular</td>
+                        <td>
+                            <button class="btn btn-warning btn-sm" onclick="cargarModal(@item.IdDocente)">
+                                Editar
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="eliminarDocente(@item.IdDocente)">
+                                Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal para Crear/Editar -->
+    <div class="modal fade" id="crearEditarModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitulo">Nuevo Docente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Aquí se carga la vista parcial CrearEditar -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function cargarModal(id) {
+            const modalTitle = document.getElementById('modalTitulo');
+            const modalBody = document.getElementById('modalBody');
+
+            const response = await fetch(`/Docente/CrearEditar/${id}`);
+            const content = await response.text();
+
+            modalBody.innerHTML = content;
+            modalTitle.textContent = id === 0 ? 'Nuevo Docente' : 'Editar Docente';
+
+            const modal = new bootstrap.Modal(document.getElementById('crearEditarModal'));
+            modal.show();
+        }
+
+        function eliminarDocente(id) {
+            if (!confirm('¿Estás seguro de eliminar este docente?')) return;
+
+            $.post('/Docente/Eliminar', { id: id }, function (response) {
+                if (response.success) {
+                    $('#fila-' + id).fadeOut(500, function () { $(this).remove(); });
+                    alert(response.message);
+                } else {
+                    alert('No se pudo eliminar el docente.');
+                }
+            }).fail(() => alert('Error de conexión con el servidor.'));
+        }
+
+        $(document).on('submit', '#docenteForm', function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                url: $(this).attr('action'),
+                type: 'POST',
+                data: $(this).serialize(),
+                headers: {
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (response) {
+                    if (response.success && response.redirect) {
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('crearEditarModal'));
+                        modal.hide();
+                        window.location.href = response.redirect;
+                    }
+                },
+                error: function (xhr) {
+                    $('#modalBody').html(xhr.responseText);
+                }
+            });
+        });
+    </script>
+
+    <style>
+        /* === Fondo degradado dinámico para docentes mejorado === */
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow-x: hidden;
+            background: #202436; /* base oscura azulada */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .bg-docentes {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 15% 25%, rgba(255,140,0,0.3), transparent 70%), radial-gradient(circle at 85% 35%, rgba(0,191,255,0.35), transparent 60%), radial-gradient(circle at 40% 80%, rgba(173,255,47,0.3), transparent 55%), linear-gradient(135deg, #2b3a55, #202436);
+            filter: blur(50px);
+            opacity: 0.92;
+            transition: all 4s ease;
+            will-change: transform, opacity;
+        }
+
+        .bg-docentes-alt {
+            background: radial-gradient(circle at 20% 20%, rgba(255,0,85,0.35), transparent 70%), radial-gradient(circle at 80% 50%, rgba(0,255,163,0.3), transparent 60%), radial-gradient(circle at 50% 85%, rgba(255,215,0,0.35), transparent 55%), linear-gradient(135deg, #334466, #2b3a55);
+        }
+
+        /* === Tabla estilo cristal mejorado === */
+        .table {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: saturate(180%) blur(18px);
+            border-radius: 15px;
+            overflow: hidden;
+            color: #e0e6f1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+            .table:hover {
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            }
+
+            .table thead {
+                background: rgba(0, 0, 0, 0.45);
+                text-transform: uppercase;
+                letter-spacing: 1.2px;
+            }
+
+            .table tbody tr {
+                transition: background-color 0.3s ease, transform 0.15s ease;
+                cursor: default;
+            }
+
+                .table tbody tr:hover {
+                    background-color: rgba(255, 255, 255, 0.16);
+                    transform: scale(1.02);
+                }
+
+        /* === Título con brillo dorado y suave animación === */
+        h1 {
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 900;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.9);
+            transition: text-shadow 3s ease;
+            user-select: none;
+        }
+
+            h1.glow-docente {
+                text-shadow: 0 0 15px rgba(0, 191, 255, 0.7), 0 0 30px rgba(0, 191, 255, 0.85), 0 0 60px rgba(0, 191, 255, 0.9);
+                color: #00bfff;
+            }
+
+        /* === Botones con efecto flotante y sombra sutil === */
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            background-color: #202436;
+            border: 2px solid #00bfff;
+            color: #00bfff;
+            padding: 0.5rem 1.25rem;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.3s ease, color 0.3s ease;
+            user-select: none;
+        }
+
+            .btn:hover {
+                transform: translateY(-5px) scale(1.05);
+                box-shadow: 0 8px 24px rgba(0, 191, 255, 0.65), 0 0 12px rgba(0, 191, 255, 0.6);
+                background-color: #00bfff;
+                color: #202436;
+            }
+    </style>
+
+    <div class="bg-docentes" id="bgDocentes"></div>
+
+    <script>
+        // Animación alterna fondo y título con transformaciones suaves
+        (function () {
+            const bg = document.getElementById("bgDocentes");
+            const title = document.querySelector("h1");
+            let alt = false;
+
+            setInterval(() => {
+                alt = !alt;
+                bg.classList.toggle("bg-docentes-alt", alt);
+                bg.style.transform = alt
+                    ? 'scale(1.07) translate(12px, -12px)'
+                    : 'scale(1.12) translate(-12px, 12px)';
+                bg.style.opacity = alt ? 0.96 : 0.9;
+                title.classList.toggle("glow-docente", alt);
+            }, 4200);
+        })();
+    </script>
+
+
+</div>

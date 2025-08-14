@@ -1,0 +1,40 @@
+﻿@model ExperienciaFormativas.Aplicacion.DTOs.DocenteDTO
+
+<form id="docenteForm" asp-action="@(Model.IdDocente == 0 ? "Guardar" : "Actualizar")" method="post">
+    <input type="hidden" asp-for="IdDocente" />
+
+    <div class="form-group">
+        <label asp-for="DNI" class="form-label"></label>
+        <input asp-for="DNI" class="form-control" />
+        <span asp-validation-for="DNI" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ApellidosNombres" class="form-label"></label>
+        <input asp-for="ApellidosNombres" class="form-control" />
+        <span asp-validation-for="ApellidosNombres" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FechaNacimiento" class="form-label"></label>
+        <input asp-for="FechaNacimiento" class="form-control" type="date" />
+        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CorreoElectronico" class="form-label"></label>
+        <input asp-for="CorreoElectronico" class="form-control" />
+        <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NroCelular" class="form-label"></label>
+        <input asp-for="NroCelular" class="form-control" />
+        <span asp-validation-for="NroCelular" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary">@(Model.IdDocente == 0 ? "Crear" : "Actualizar")</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+    </div>
+</form>

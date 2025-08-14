@@ -1,0 +1,59 @@
+﻿@model ExperienciaFormativas.Aplicacion.DTOs.EFSRTDTO
+
+<form id="efsrtForm" asp-action="@(Model.IdEFSRT == 0 ? "Guardar" : "Actualizar")" method="post">
+    <input type="hidden" asp-for="IdEFSRT" />
+
+    <div class="form-group">
+        <label asp-for="NombreExperiencia" class="form-label"></label>
+        <input asp-for="NombreExperiencia" class="form-control" />
+        <span asp-validation-for="NombreExperiencia" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IdEstudiante" class="form-label">Estudiante</label>
+        <input asp-for="IdEstudiante" class="form-control" type="number" />
+        <span asp-validation-for="IdEstudiante" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IdEmpresa" class="form-label">Empresa</label>
+        <input asp-for="IdEmpresa" class="form-control" type="number" />
+        <span asp-validation-for="IdEmpresa" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IdDocente" class="form-label">Docente/Asesor</label>
+        <input asp-for="IdDocente" class="form-control" type="number" />
+        <span asp-validation-for="IdDocente" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FechaInicio" class="form-label"></label>
+        <input asp-for="FechaInicio" class="form-control" type="date" />
+        <span asp-validation-for="FechaInicio" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FechaFin" class="form-label"></label>
+        <input asp-for="FechaFin" class="form-control" type="date" />
+        <span asp-validation-for="FechaFin" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Estado" class="form-label"></label>
+        <input asp-for="Estado" class="form-control" />
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary">@(Model.IdEFSRT == 0 ? "Crear" : "Actualizar")</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+    </div>
+</form>
+

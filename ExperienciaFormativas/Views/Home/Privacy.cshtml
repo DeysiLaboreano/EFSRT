@@ -1,0 +1,108 @@
+﻿@{
+    ViewData["Title"] = "Política de Privacidad";
+}
+
+<style>
+    /* Fondo con animación de degradado */
+    body {
+        background: linear-gradient(-45deg, #74ebd5, #acb6e5, #ff9a9e, #fad0c4);
+        background-size: 400% 400%;
+        animation: gradientBG 12s ease infinite;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+
+
+    {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+    }
+
+    /* Efecto glass */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+    .title-icon {
+        font-size: 3rem;
+        animation: pulse 2s infinite;
+    }
+
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    }
+
+    a {
+        color: #ffeaa7;
+        font-weight: bold;
+    }
+
+        a:hover {
+            color: #fab1a0;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <div class="title-icon animate__animated animate__fadeInDown">🔒</div>
+        <h1 class="display-4 fw-bold animate__animated animate__fadeInDown">
+            Política de Privacidad
+        </h1>
+        <p class="animate__animated animate__fadeIn animate__delay-1s">
+            Tu seguridad y confianza son nuestra prioridad
+        </p>
+    </div>
+
+    <div class="glass-card p-4 animate__animated animate__fadeInUp animate__delay-2s">
+        <h4 class="fw-bold">1. Recolección de datos</h4>
+        <p>Solo recopilamos la información estrictamente necesaria para ofrecerte nuestros servicios.</p>
+
+        <h4 class="fw-bold mt-4">2. Uso de la información</h4>
+        <p>La información proporcionada será utilizada únicamente para mejorar la experiencia del usuario.</p>
+
+        <h4 class="fw-bold mt-4">3. Seguridad</h4>
+        <p>Implementamos medidas de seguridad avanzadas para proteger tus datos personales.</p>
+
+        <h4 class="fw-bold mt-4">4. Contacto</h4>
+        <p>
+            Si tienes dudas sobre nuestra política de privacidad, contáctanos en
+            <a href="https://wa.me/51925721994" target="_blank">WhatsApp</a>.
+        </p>
+    </div>
+
+    <div class="text-center mt-4 animate__animated animate__fadeInUp animate__delay-3s">
+        <a href="/" class="btn btn-light btn-lg rounded-pill shadow">
+            ⬅ Volver al Inicio
+        </a>
+    </div>
+</div>
+
+<!-- Animaciones -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
